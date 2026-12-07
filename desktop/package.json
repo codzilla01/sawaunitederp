@@ -1,0 +1,97 @@
+{
+  "name": "sawa-united-desktop",
+  "productName": "منظومة سوا يونايتد",
+  "version": "1.0.0",
+  "private": true,
+  "description": "تطبيق سطح المكتب لمنظومة سوا يونايتد لإدارة النشاط والتعاقدات — Electron + Next.js standalone",
+  "author": {
+    "name": "SAWA UNITED GROUP",
+    "email": "info@sawaunited.net",
+    "url": "https://sawaunited.net"
+  },
+  "homepage": "https://sawaunited.net",
+  "license": "UNLICENSED",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "smoke": "node scripts/smoke-server.mjs",
+    "build:web": "cd .. && npm run build",
+    "start": "node scripts/check.mjs && electron . --dev",
+    "dist": "node scripts/check.mjs && electron-builder",
+    "dist:win": "node scripts/check.mjs && electron-builder --win",
+    "dist:mac": "node scripts/check.mjs && electron-builder --mac",
+    "dist:linux": "node scripts/check.mjs && electron-builder --linux",
+    "dist:all": "node scripts/check.mjs && electron-builder -mwml"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "net.sawaunited.erp",
+    "productName": "Sawa United ERP",
+    "copyright": "Copyright © 2026 SAWA UNITED GROUP",
+    "artifactName": "sawa-united-erp-${version}-${os}-${arch}.${ext}",
+    "asar": true,
+    "directories": {
+      "output": "dist",
+      "buildResources": "buildResources"
+    },
+    "files": [
+      "electron/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      { "from": "../.next/standalone", "to": "app" },
+      { "from": "../.next/static", "to": "app/.next/static" },
+      { "from": "../public", "to": "app/public" }
+    ],
+    "win": {
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "portable", "arch": ["x64"] }
+      ],
+      "artifactName": "sawa-united-erp-${version}-windows-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "منظومة سوا يونايتد",
+      "menuCategory": true,
+      "deleteAppDataOnUninstall": false
+    },
+    "mac": {
+      "target": [
+        { "target": "dmg", "arch": ["arm64", "x64"] },
+        { "target": "zip", "arch": ["arm64", "x64"] }
+      ],
+      "category": "public.app-category.business",
+      "artifactName": "sawa-united-erp-${version}-macos-${arch}.${ext}",
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false,
+      "extendInfo": {
+        "NSHumanReadableCopyright": "Copyright © 2026 SAWA UNITED GROUP",
+        "CFBundleDisplayName": "منظومة سوا يونايتد"
+      }
+    },
+    "linux": {
+      "target": [
+        { "target": "AppImage", "arch": ["x64"] },
+        { "target": "deb", "arch": ["x64"] }
+      ],
+      "category": "Office",
+      "synopsis": "منظومة سوا يونايتد لإدارة النشاط والتعاقدات",
+      "desktop": {
+        "Name": "منظومة سوا يونايتد",
+        "Name[en]": "Sawa United ERP",
+        "Comment": "إدارة العملاء والتعاقدات والدفعات والفواتير",
+        "Keywords": "ERP;contracts;invoice;sawa;",
+        "StartupWMClass": "sawa-united-erp"
+      },
+      "artifactName": "sawa-united-erp-${version}-linux-${arch}.${ext}"
+    }
+  }
+}
