@@ -1,0 +1,12 @@
+# وكيل عكسي مع شهادة HTTPS تلقائية (Let's Encrypt). المتغير DOMAIN يأتي من docker-compose.
+{$DOMAIN} {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		-Server
+	}
+	request_body {
+		max_size 20MB
+	}
+	reverse_proxy app:3000
+}
